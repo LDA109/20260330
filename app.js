@@ -19,7 +19,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C2');
+mongoose.connect('mongodb://127.0.0.1:27017/NNPTUD-C2');
 mongoose.connection.on('connected', () => {
   console.log("connected");
 })
@@ -33,6 +33,7 @@ app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1/inventories', require('./routes/inventories'));
 app.use('/api/v1/carts', require('./routes/carts'));
 app.use('/api/v1/upload', require('./routes/upload'));
+app.use('/api/v1/messages', require('./routes/messages'));
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
